@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aeon &amp; Seed — Galactic Astrobiology Observatory</title>
+  <link
+    data-trunk
+    rel="rust"
+    href="crates/bevy_client/Cargo.toml"
+    data-bin="bevy_client"
+    data-wasm-opt="z"
+  />
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #04070f;
+      color: #e6f0ff;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    #viewport {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+    }
+
+    canvas#bevy {
+      display: block;
+      width: 100%;
+      height: 100%;
+      outline: none;
+    }
+
+    #loading {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: radial-gradient(circle at 50% 45%, #0d1730 0%, #04070f 70%);
+      z-index: 10;
+      transition: opacity 0.35s ease;
+    }
+
+    #loading.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .title {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: #38e3fa;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: #93a8c8;
+      letter-spacing: 0.04em;
+    }
+
+    .spinner {
+      width: 34px;
+      height: 34px;
+      border: 3px solid rgba(56, 227, 250, 0.18);
+      border-top-color: #38e3fa;
+      border-radius: 50%;
+      animation: spin 0.9s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div id="loading">
+    <div class="spinner"></div>
+    <div class="title">AEON &amp; SEED</div>
+    <div class="subtitle">Loading WebGL2 Galactic Astrobiology Observatory…</div>
+  </div>
+  <div id="viewport">
+    <canvas id="bevy" tabindex="0"></canvas>
+  </div>
+  <script>
+    (function () {
+      const overlay = document.getElementById("loading");
+      function hideLoading() {
+        if (overlay && !overlay.classList.contains("hidden")) {
+          overlay.classList.add("hidden");
+          setTimeout(() => overlay.remove(), 400);
+        }
+      }
+      window.addEventListener("TrunkApplicationStarted", hideLoading, { once: true });
+      const checkCanvas = setInterval(() => {
+        const c = document.getElementById("bevy");
+        if (c && c.width > 300 && c.height > 150) {
+          hideLoading();
+          clearInterval(checkCanvas);
+        }
+      }, 200);
+    })();
+  </script>
+</body>
+</html>
