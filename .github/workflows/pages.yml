@@ -28,6 +28,8 @@ jobs:
 
       - name: Cache Cargo build artifacts
         uses: Swatinem/rust-cache@v2
+        with:
+          save-always: true
 
       - name: Install Trunk
         uses: taiki-e/install-action@trunk
